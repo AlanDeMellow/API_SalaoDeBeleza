@@ -12,26 +12,15 @@ export class UsersService {
     ) { }
 
     async createUser(dto: CreateUserDTO) {
-
-        const passwordHash = await bcrypt.hash(
-            dto.passwordHash,
-            10
-        );
+        const passwordHash = await bcrypt.hash(dto.passwordHash, 10);
 
         return await this.prisma.user.create({
             data: {
                 name: dto.name,
                 email: dto.email,
-                passwordHash: passwordHash,
-
-                cliente: {
-                    create: {
-                        nome: dto.name,
-                        telefone: dto.telefone,
-                        email: dto.email,
-                    }
-                }
-            }
+                passwordHash,
+                role: "ADMIN",
+            },
         });
     }
 

@@ -934,8 +934,7 @@ export const ClienteScalarFieldEnum = {
   email: 'email',
   observacoes: 'observacoes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  userId: 'userId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type ClienteScalarFieldEnum = (typeof ClienteScalarFieldEnum)[keyof typeof ClienteScalarFieldEnum]

@@ -17,7 +17,7 @@ export class JwtAuthGuard implements CanActivate {
         const url = String(req.originalUrl || req.url || '');
 
         //liberar somente estas duas rotas
-        if (url.includes('/auth/login') || url.includes('/auth/register')) return true;
+        if (url.includes('/auth/login')) return true;
         
         // exige Authorization: Bearer <token>
         const auth = String(req.headers?.authorization || '');

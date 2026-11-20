@@ -6,7 +6,6 @@ import {
   Param,
   Patch,
   Post,
-  Req,
 } from '@nestjs/common';
 
 import { AgendamentosService } from './agendamentos.service';
@@ -15,55 +14,30 @@ import { UpdateAgendamentoDto } from '../dtos/update-agendamento.dto';
 import { Roles } from '../auth/roles.decorator';
 
 @Controller('agendamentos')
+@Roles('ADMIN')
 export class AgendamentosController {
   constructor(
     private readonly agendamentosService: AgendamentosService,
   ) { }
 
   @Post()
-  @Roles('ADMIN', 'CLIENTE')
-  create(
-    @Req() req: any,
-    @Body() data: CreateAgendamentoDto,
-  ) {
-    return this.agendamentosService.create(
-      data,
-      req.user,
-    );
+  create(@Body() data: CreateAgendamentoDto) {
+    return this.agendamentosService.create(data);
   }
 
   @Get()
-  @Roles('ADMIN')
   findAll() {
     return this.agendamentosService.findAll();
   }
 
-  @Get('me')
-  @Roles('CLIENTE')
-  findMyAppointments(@Req() req: any) {
-    return this.agendamentosService.findByUserId(req.user.sub);
-  }
-
-  @Patch('me/:id/cancelar')
-  @Roles('CLIENTE')
-  cancelarMeuAgendamento(
-    @Req() req: any,
-    @Param('id') id: string,
-  ) {
-    return this.agendamentosService.cancelarDoCliente(
-      req.user.sub,
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.agendamentosService.findOne(
       Number(id),
     );
   }
 
-  @Get(':id')
-  @Roles('ADMIN')
-  findOne(@Param('id') id: string) {
-    return this.agendamentosService.findOne(Number(id));
-  }
-
   @Patch(':id')
-  @Roles('ADMIN')
   update(
     @Param('id') id: string,
     @Body() data: UpdateAgendamentoDto,
@@ -75,7 +49,6 @@ export class AgendamentosController {
   }
 
   @Delete(':id')
-  @Roles('ADMIN')
   remove(@Param('id') id: string) {
     return this.agendamentosService.remove(
       Number(id),

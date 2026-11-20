@@ -6,7 +6,6 @@ import {
   Patch,
   Post,
   Delete,
-  Req,
 } from '@nestjs/common';
 
 import { ClientesService } from './clientes.service';
@@ -15,36 +14,28 @@ import { UpdateClienteDto } from '../dtos/update-cliente.dto';
 import { Roles } from '../auth/roles.decorator';
 
 @Controller('clientes')
+@Roles('ADMIN')
 export class ClientesController {
   constructor(
     private readonly clientesService: ClientesService,
   ) {}
 
   @Post()
-  @Roles('ADMIN')
   create(@Body() data: CreateClienteDto) {
     return this.clientesService.create(data);
   }
 
   @Get()
-  @Roles('ADMIN')
   findAll() {
     return this.clientesService.findAll();
   }
 
-  @Get('me')
-  findMe(@Req() req: any) {
-    return this.clientesService.findByUserId(req.user.sub);
-  }
-
   @Get(':id')
-  @Roles('ADMIN')
   findOne(@Param('id') id: string) {
     return this.clientesService.findOne(Number(id));
   }
 
   @Patch(':id')
-  @Roles('ADMIN')
   update(
     @Param('id') id: string,
     @Body() data: UpdateClienteDto,
@@ -56,7 +47,6 @@ export class ClientesController {
   }
 
   @Delete(':id')
-  @Roles('ADMIN')
   remove(@Param('id') id: string) {
     return this.clientesService.remove(
       Number(id),

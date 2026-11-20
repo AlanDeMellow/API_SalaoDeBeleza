@@ -11,8 +11,4 @@ export class CreateUserDTO {
 
     @IsNotEmpty()
     passwordHash: string = '';
-
-    @IsNotEmpty()
-    telefone: string = '';
-
 }
